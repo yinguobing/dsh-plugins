@@ -10,6 +10,56 @@
   },
   "plugins": [
     {
+      "name": "@yinguobing/dsh-video-gen",
+      "title": {
+        "en": "Video workbench",
+        "zh": "视频生成"
+      },
+      "description": {
+        "en": "A sidebar workbench for the local MiniMax-H3 (tela) engine. You and the agent share one parameter draft and one media library: either side can change prompt, duration, steps, aspect and seed, and both see every clip.",
+        "zh": "本地 MiniMax-H3（tela）的侧栏出片工作台。你和 agent 共用一份参数草稿和一个素材库：双方都能改提示词、时长、步数、画幅和随机种子，谁出的片双方都看得到。3 秒一镜在 3090 上约一分钟。"
+      },
+      "icon": "icons/dsh-video-gen.svg",
+      "author": "yinguobing",
+      "homepage": "https://github.com/yinguobing/dsh-video-gen#readme",
+      "repository": {
+        "url": "https://github.com/yinguobing/dsh-video-gen"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "video-generation",
+          "minimax-h3",
+          "tela",
+          "local"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796830793,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-0 <1.0.0"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796829917,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-0 <1.0.0"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-theme",
       "title": {
         "en": "Theme overrides",
