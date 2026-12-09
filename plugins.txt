@@ -1,0 +1,22 @@
+# 这个渠道收录哪些插件
+#
+# 一行一个。`#` 开头和空行忽略。顺序就是「发现」页的默认排列。
+#
+# 两种写法：
+#
+#   1) npm 包名 —— 版本、发布时间、engines 全部从 registry 读，自动跟新。
+#      @yinguobing/dsh-image-gen
+@yinguobing/dsh-video-gen
+#
+#   2) Git 源 —— 必须钉死 40 位 commit，**不会**自动跟进（分支头会移动，
+#      自动跟等于悄悄把用户换到另一份代码）。要更新就手改这里的 commit。
+#      子目录里的包用 #path:<相对路径> 指定：
+#      git+https://github.com/yinguobing/dsh-theme@3af22660f132a4d2494f84b18e108f35af5d2d72
+#      git+https://github.com/someone/monorepo@<40位sha>#path:packages/foo
+#
+# 加一行 = 提交一个 PR。CI 会用 DSH 官方的校验器验一遍，还会去 npm 确认
+# 那个版本真的存在。收录与否最后由仓库维护者定。
+
+# ── 自带 ─────────────────────────────────────────────────────────────
+@yinguobing/dsh-image-gen
+git+https://github.com/yinguobing/dsh-theme@3af22660f132a4d2494f84b18e108f35af5d2d72

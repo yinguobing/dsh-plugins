@@ -1,0 +1,101 @@
+name: index
+
+# 索引刷新：读 plugins.txt → 查 registry/jsDelivr → 用 DSH 官方校验器验收。
+#
+# 三种触发，处理方式**故意不同**：
+#   - push（改清单/改工具）：**只验收，绝不写盘**。CI 不再跟人抢着改文件；
+#     忘了重新生成就用 build --check 直接判失败，把问题交回给人。
+#   - schedule（每天）：生成后开 PR。索引是别人安装的依据，版本号该由人看一眼再合。
+#   - workflow_dispatch：直接生成并提交，然后显式叫一次 pages。这是你主动的决定。
+#
+# 注意：用 GITHUB_TOKEN 推的 commit **不会**再触发别的 workflow（GitHub 的规定），
+# 所以推完要显式 `gh workflow run pages`，否则站点不会更新。
+
+on:
+  schedule:
+    - cron: '17 3 * * *'      # 每天 03:17 UTC（北京 11:17）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins.txt'
+      - 'tools/**'
+      - 'package.json'
+      - '.github/workflows/index.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      # Git 源的发布时间要问 GitHub API；gh 需要 token，否则会拿不到日期
+      # （拿不到就报错，不会静默写一个假时间）
+      - name: push 触发：只验收，不写盘（产物过期就失败）
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run check
+
+      - name: 生成并验收
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run build
+          npm run validate
+
+      - name: 定时任务：开 PR，等人点头
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- site; then
+            echo "没有变化，今天不用打扰人"
+            exit 0
+          fi
+          # 别用 index-bot：那是一个真实存在的 GitHub 用户，提交会挂在他的名下
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b index/auto
+          git add site
+          git commit -m "index: 跟进 registry 上的新版本"
+          git push -u origin index/auto --force
+          gh pr create --base main --head index/auto \
+            --title "index: 跟进 registry 上的新版本" \
+            --body "定时任务生成的索引更新。看一眼版本号和时间戳，没问题就合。" \
+            || echo "PR 已存在，内容已更新"
+
+      - name: 手动触发：直接提交并重新部署
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- site; then
+            echo "索引已经是新的"
+            exit 0
+          fi
+          # 别用 index-bot：那是一个真实存在的 GitHub 用户，提交会挂在他的名下
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site
+          git commit -m "index: 重新生成"
+          git push
+          # GITHUB_TOKEN 推的 commit 不会触发 pages，显式叫一次
+          gh workflow run pages.yml --ref main

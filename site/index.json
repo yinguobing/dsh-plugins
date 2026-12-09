@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "title": {
+    "en": "yinguobing's DSH plugins",
+    "zh": "yinguobing 的 DSH 插件"
+  },
+  "description": {
+    "en": "A hand-picked set of DeepSeek Harness plugins, starting with the ones I build and use.",
+    "zh": "人工筛选的 DeepSeek Harness 插件清单：先放我自己在写、在用的那些。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-theme",
+      "title": {
+        "en": "Theme overrides",
+        "zh": "主题覆盖"
+      },
+      "description": {
+        "en": "Visual overrides for DeepSeek Harness: reading-surface typography, line height and spacing for the parts the built-in theme plugin can't reach.",
+        "zh": "给 DeepSeek Harness 的视觉覆盖：阅读面字体、行高与间距——内置主题插件够不到的那几处。"
+      },
+      "icon": "icons/dsh-theme.svg",
+      "homepage": "https://github.com/yinguobing/dsh-theme#readme",
+      "repository": {
+        "url": "https://github.com/yinguobing/dsh-theme"
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796730365,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yinguobing/dsh-theme",
+            "commit": "3af22660f132a4d2494f84b18e108f35af5d2d72"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@yinguobing/dsh-image-gen",
+      "title": {
+        "en": "Image workbench",
+        "zh": "图像生成"
+      },
+      "description": {
+        "en": "A sidebar workbench for the local Qwen-Image 2.1 server. You and the agent share one parameter draft and one gallery: either side can change prompt, size, steps, CFG and seed, and both see every result.",
+        "zh": "本地 Qwen-Image 2.1 的侧栏工作台。你和 agent 共用一份参数草稿和一个图库：双方都能改提示词、尺寸、步数、CFG 和随机种子，谁出的图双方都看得到。"
+      },
+      "icon": "icons/dsh-image-gen.svg",
+      "author": "yinguobing",
+      "homepage": "https://github.com/yinguobing/dsh-image-gen#readme",
+      "repository": {
+        "url": "https://github.com/yinguobing/dsh-image-gen"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "image-generation",
+          "qwen-image",
+          "stable-diffusion-cpp",
+          "local"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796727313,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-0 <1.0.0"
+          }
+        }
+      ]
+    }
+  ]
+}

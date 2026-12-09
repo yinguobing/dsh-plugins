@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 对比度旋钮：左半深、右半纸。这是「主题」，一眼能认，24px 也不糊。
+       卡片色（橄榄灰）与生图插件的蓝卡是一对，纸色与暗部沿用工作台面板的颜色。 -->
+  <rect x="5" y="9" width="54" height="46" rx="8" fill="#6f7a63"/>
+  <rect x="12" y="16" width="40" height="32" rx="4" fill="#f0ead9"/>
+  <circle cx="32" cy="32" r="11" fill="#1f2420"/>
+  <path d="M32 21a11 11 0 0 0 0 22z" fill="#f0ead9"/>
+</svg>
