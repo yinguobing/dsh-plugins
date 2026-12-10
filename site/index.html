@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSH 插件索引</title>
+  <meta name="description" content="DeepSeek Harness 的第三方插件索引：一个地址，一份人工筛选过的清单。">
+  <style>
+    :root {
+      --bg: #fafbfb;
+      --ink: #22342c;
+      --ink-soft: #5a6b62;
+      --ink-dim: #98a69d;
+      --primary: #1fa87a;
+      --primary-deep: #148a62;
+      --line: #e4ece8;
+      --mono: 'Ubuntu Mono', 'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, monospace;
+      --hei: 'HarmonyOS Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--hei);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.6rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    h1 {
+      margin: 0 0 1.4rem;
+      font-size: 2.3rem;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      margin: 0 0 3.6rem;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    h2 {
+      margin: 0 0 1.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    ol, ul {
+      margin: 0 0 1.4rem;
+      padding-left: 1.3rem;
+      color: var(--ink-soft);
+    }
+
+    li { margin-bottom: 0.45rem; }
+
+    b { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      color: var(--ink);
+      background: #eef4f1;
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+
+    .url {
+      margin: 1.6rem 0 0;
+    }
+
+    .url code {
+      display: block;
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      word-break: break-all;
+      border-left: 2px solid var(--primary);
+      border-radius: 0;
+      background: #f2f7f5;
+    }
+
+    p { margin: 0 0 1.2rem; color: var(--ink-soft); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 1.6rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+    }
+
+    a {
+      color: var(--primary-deep);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover { border-bottom-color: currentColor; }
+
+    @media (max-width: 480px) {
+      main { padding-top: 4rem; }
+      h1 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">DeepSeek Harness · 插件索引</p>
+    <h1>一个地址，<br>一份人工筛选过的插件清单。</h1>
+    <p class="lead">DSH 不提供第三方商店。想分发插件，只能自己养一个索引。这个域名就是那一个：一个 JSON 文件，加几张图标，没有后端，没有账号。</p>
+
+    <section>
+      <h2>加进来</h2>
+      <ol>
+        <li>打开 <b>插件</b>，在<b>实验性插件</b>里开启<b>自定义插件索引</b></li>
+        <li>切到 <b>发现</b>，点<b>添加索引源</b></li>
+        <li>粘贴下面这个地址</li>
+      </ol>
+      <p class="url"><code>https://dsh.yinguobing.cn/index.json</code></p>
+    </section>
+
+    <section>
+      <h2>这个地址背后是什么</h2>
+      <ul>
+        <li><code>index.json</code> 是清单本体，<code>icons/</code> 是图标，都是静态文件</li>
+        <li>清单在 GitHub 上维护，一行一个包名，改清单就是开 PR</li>
+        <li>每次生成都过一遍 DSH 官方的校验器，再去 registry 确认列出的版本真的存在</li>
+      </ul>
+      <p>收录标准只有一条：能用、说明清楚、在我自己的机器上装过。</p>
+    </section>
+
+    <footer>
+      <a href="https://github.com/yinguobing/dsh-plugins">github.com/yinguobing/dsh-plugins</a>
+      <a href="https://yinguobing.github.io/dsh-plugins/">GitHub Pages 上的同一个索引</a>
+    </footer>
+  </main>
+</body>
+
+</html>

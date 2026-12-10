@@ -8,7 +8,9 @@
   "scripts": {
     "build": "node tools/build-index.mjs",
     "validate": "node tools/validate.mjs",
-    "check": "node tools/build-index.mjs --check && node tools/validate.mjs"
+    "check": "node tools/build-index.mjs --check && node tools/validate.mjs",
+    "deploy": "bash scripts/deploy.sh",
+    "verify:live": "node tools/verify-live.mjs"
   },
   "devDependencies": {
     "@deepseek-ai/dsh-plugin-market-index": "0.2.1-alpha.4"

@@ -1,7 +1,9 @@
 name: pages
 
-# 把 site/ 发到 GitHub Pages。索引的最终地址见 README（当前占位是
-# https://yinguobing.com/dsh/index.json；换主机时改 package.json 的 indexUrl 并同步这里）。
+# 把 site/ 发到 GitHub Pages。正式地址是 https://dsh.yinguobing.cn/index.json
+# （阿里云国内机，`scripts/deploy.sh` 推），这里发的是同一份产物的预览镜像。
+# Pages 是自助部署，管不到 .cn 那台，所以它只保证「预览不落后」，
+# 正式地址要不要更新，仍然由 scripts/deploy.sh 那一次决定。
 #
 # 首次启用：仓库 Settings → Pages → Source 选 GitHub Actions，或
 #   gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow

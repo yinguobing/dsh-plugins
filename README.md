@@ -4,11 +4,13 @@
 
 DSH 没有第三方商店——「官方目录」随 DSH 一起发，第三方进不去。想分发插件，唯一的办法是自己维护一个索引文件，用户把它加进「发现」页。这个仓库就是干这个的：清单在 [`plugins.txt`](plugins.txt)，索引是它生成的产物。
 
-> **索引地址**：`https://dsh.yinguobing.cn/index.json`（**预留**，域名与服务器还没配好）
+> **索引地址**：`https://dsh.yinguobing.cn/index.json`（2026-12-10 起在线）
 >
-> 域名就绪后：把 `site/` 整个目录放到那台服务器上，用 nginx 直接发静态文件即可——
-> 索引不需要任何后端。在那之前用 GitHub Pages 的地址当作预览：
-> `https://yinguobing.github.io/dsh-plugins/index.json`。两个地址的内容一模一样。
+> 落地在阿里云 8.138.38.140 的 `/var/www/dsh/`，nginx 直接发静态文件，没有后端。
+> 给人看的落地页在 `https://dsh.yinguobing.cn/`。
+>
+> GitHub Pages 那份是同一份产物的镜像（`https://yinguobing.github.io/dsh-plugins/index.json`），
+> 只当预览用 —— 分享出去的地址一律用 `dsh.yinguobing.cn`，国内直连、不走境外。
 
 ## 用法（给使用者）
 
@@ -45,8 +47,11 @@ CI 会自动做三件事，你不用在本地配环境：
 ```
 plugins.txt              ← 唯一人工维护的文件（也是提交入口）
 tools/build-index.mjs    ← 读清单 → 查 registry/jsDelivr → 写 site/index.json
-tools/validate.mjs       ← 官方校验器 + registry 存在性
+tools/validate.mjs       ← 官方校验器 + registry 存在性（跑本地文件）
+tools/verify-live.mjs    ← 拿线上地址当客户端：不许重定向，图标必须 200
+scripts/deploy.sh        ← rsync site/ → 8.138.38.140:/var/www/dsh/，然后线上校验
 site/index.json          ← 产物，别手改
+site/index.html          ← 给人看的落地页（手写，只解释怎么加、收录什么）
 site/icons/              ← 图标副本（不指向第三方 CDN）
 ```
 
@@ -54,9 +59,27 @@ site/icons/              ← 图标副本（不指向第三方 CDN）
 
 - **index.yml** —— 每天 03:17 UTC 跑一次。有变化就**开 PR**，不直接往 main 写：
   索引是别人安装的依据，版本号该由人看一眼再合。改清单或手动触发时直接提交。
-- **pages.yml** —— `site/` 有变化就发 Pages。
+- **pages.yml** —— `site/` 有变化就发 Pages（预览镜像）。
 
 用 `GITHUB_TOKEN` 推的 commit 不会触发别的 workflow（GitHub 的规定），所以 index.yml 推完会显式 `gh workflow run pages.yml`。
+
+## 部署（正式地址）
+
+```bash
+bash scripts/deploy.sh              # 预览要传什么
+bash scripts/deploy.sh --apply      # 推上去，然后跑线上校验
+bash scripts/deploy.sh --verify     # 只校验线上
+```
+
+只推 `.cn` 那一台。nginx 的 vhost 是 `/etc/nginx/sites-enabled/yinguobing.cn.dsh.conf`，
+服务器上的文件**不要手改**——下次 `rsync --delete` 会冲掉，而且它是产物。
+
+`--apply` 之后 `tools/verify-live.mjs` 会真的像 DSH 那样去拉一次：`redirect: "error"`、
+要 2xx、要 `application/json`、图标要能 200 拿到。这条链路任一环断了，
+用户那边看到的只是「读不到这个索引」，所以校验不通过就别当部署成功。
+
+> 为什么索引页不能落进主站的 `location /`：主站那条 `try_files` 会把未知路径
+> 301 到 `/blog/`，而 DSH 不跟随重定向，301 = 整份索引作废。
 
 ## 几条自己定的规矩
 
