@@ -18,5 +18,6 @@
 # 那个版本真的存在。收录与否最后由仓库维护者定。
 
 # ── 自带 ─────────────────────────────────────────────────────────────
+dsh-channel-weixin
 @yinguobing/dsh-image-gen
 git+https://github.com/yinguobing/dsh-theme@3af22660f132a4d2494f84b18e108f35af5d2d72
